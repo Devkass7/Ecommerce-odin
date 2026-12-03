@@ -3,13 +3,13 @@ import { useState, useEffect } from "react"
 import Header from "./Header"
 
 export default function Home(){
-    const [storeData, setStoreData] = useState(null)
+    const [storeData, setStoreData] = useState([])
 
     async function getData() {
         try {
             const req = await fetch("https://fakestoreapi.com/products");
             const res = await req.json()
-            console.log(res)
+            setStoreData(res)
         } catch (error) {
             console.error("Error Fetching Store data.")
         }
@@ -21,8 +21,12 @@ export default function Home(){
     )
 
     return (
+       storeData.map(item => {
         <div>
-            <Header />
+            <img src={item.image} alt={item.title} />
+            <h2>{item.title}</h2>
+            <p><span>{item.price}</span></p>
         </div>
+       })
     )
 }
