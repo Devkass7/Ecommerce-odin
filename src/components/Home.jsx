@@ -21,12 +21,15 @@ export default function Home(){
     )
 
     return (
-       storeData ? storeData.map(item => {
-        <div>
+      storeData.map(item => {
+        return(
+             <div>
             <img src={item.image} alt={item.title} />
             <h2>{item.title}</h2>
             <p><span>{item.price}</span></p>
         </div>
-       }) : <p>Loading ...</p>
+       ) }
+        )   
     )
+    
 }
