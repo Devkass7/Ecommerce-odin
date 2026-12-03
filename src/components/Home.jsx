@@ -20,18 +20,25 @@ export default function Home(){
     },[]
     )
 
-    return (<div className="items">
-       {  storeData.length > 0 ? storeData.map(item => {
+    return (
+        <>
+         <Header />
+     {storeData.length > 0 ? <div className="item">
+       
+        {storeData.map(item => {
         return(
-             <div>
-            <img src={item.image} alt={item.title} />
+             <div className="items">
+                <div className="img-container">
+                    <img src={item.image} alt={item.title} />
+                </div>
+            
             <h2>{item.title}</h2>
             <p><span>Price: GH₵{item.price}</span></p>
+            <button>Add to Cart</button>
         </div>
        ) }
-        ) :<p>Loading ...</p>  }
-    </div>
-    
+        )}
+     </div> :<p>Loading ...</p>}  </>
     )
     
 }
