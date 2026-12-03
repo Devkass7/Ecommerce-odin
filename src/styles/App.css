@@ -25,7 +25,7 @@ body{
 }
 
 .items{
-     background-color: red;
+     background-color: rgba(94, 105, 114, 0.314);
      padding: 20px;
      border-radius: 15px;
      display: flex;
