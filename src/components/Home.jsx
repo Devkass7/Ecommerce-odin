@@ -20,7 +20,7 @@ export default function Home(){
     },[]
     )
 
-    return (<div>
+    return (<div className="items">
        {  storeData.length > 0 ? storeData.map(item => {
         return(
              <div>
