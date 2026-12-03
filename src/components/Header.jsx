@@ -8,14 +8,14 @@ export default function Header() {
         <Link to="/">ClearPath Enterprise</Link>
       </div>
 
-      <div>
-        <div>
-          <Link to="/products">Home</Link>
+      <div className="navlinks">
+        <div className="home">
+          <Link to="/">Home</Link>
         </div>
-        <div>
+        <div className="product">
           <Link to="/products">Products</Link>
         </div>
-        <div>
+        <div className="cart">
           <Link to="/products">Cart</Link>
         </div>
       </div>

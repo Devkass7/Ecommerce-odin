@@ -2,5 +2,13 @@
 nav{
     background-color: #9c9c9c;
     padding: 20px;
-    
+    display: flex;
+    justify-content: space-between;
 }
+
+.navlinks{
+    display: flex;
+    gap: 1rem;
+   
+}
+
