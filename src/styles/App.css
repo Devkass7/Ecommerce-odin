@@ -1,21 +1,20 @@
 body{
     margin: 0;
     box-sizing: border-box;
-    background-color: #9c9c9c6b;
+    background-color: #fff;
 }
 
 .item{
-    display: grid;
-     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 1rem;
-    margin-top: 5%;
-  
+   display: flex;
+  gap: 1.5rem;
+ 
    
 
     .img-container{
         width: 200px;
-        
-
+         background-color: rgba(94, 105, 114, 0.314);
+         padding: 1rem;
+ border-radius: 10px;
         img{
             width: 100%;
         
@@ -25,7 +24,7 @@ body{
 }
 
 .items{
-     background-color: rgba(94, 105, 114, 0.314);
+    
      padding: 20px;
      border-radius: 5px;
      display: flex;
