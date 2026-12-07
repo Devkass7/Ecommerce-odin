@@ -6,7 +6,10 @@ body{
 
 .item{
    display: flex;
+   flex-direction: column;
   gap: 1.5rem;
+  width: 30rem;
+ 
  
    
 
@@ -28,9 +31,16 @@ body{
      padding: 20px;
      border-radius: 5px;
      display: flex;
-     flex-direction: column;
      justify-content: center;
      align-items: center;
      cursor: pointer;
      box-shadow: 2px 3px 9.5px ;
+     gap: 1em;
+}
+
+.des{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }

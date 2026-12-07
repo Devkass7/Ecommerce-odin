@@ -31,10 +31,12 @@ export default function Home(){
                 <div className="img-container">
                     <img src={item.image} alt={item.title} />
                 </div>
-            
-            <h2>{item.title}</h2>
+            <div className="des">
+                 <p>{item.title}</p>
             <p><span>Price: GH₵{item.price}</span></p>
             <button>Add to Cart</button>
+            </div>
+           
         </div>
        ) }
         )}
