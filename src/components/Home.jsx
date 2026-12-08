@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "./Header";
+import Carousel from 'react-multi-carousel';
+import 'react-multi-carousel/lib/styles.css';
 
 
 
