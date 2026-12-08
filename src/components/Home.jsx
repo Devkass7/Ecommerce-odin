@@ -32,7 +32,7 @@ export default function Home() {
         <div className="item">
           {storeData.map((item) => {
             return (
-              <div className="items">
+              <div className="items" key={item.image}>
                 <div className="img-container">
                   <img src={item.image} alt={item.title} />
                 </div>
