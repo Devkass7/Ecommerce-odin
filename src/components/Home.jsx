@@ -25,8 +25,9 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="main">
-      <Header />
+    <>
+  <Header />
+      <div className="main">
       {storeData.length > 0 ? (
         <div className="item">
           {storeData.map((item) => {
@@ -48,7 +49,9 @@ export default function Home() {
         </div>
       ) : (
        <Loader />
-      )}{" "}
+      )}
     </div>
+    </>
+    
   );
 }

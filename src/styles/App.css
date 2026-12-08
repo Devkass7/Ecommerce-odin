@@ -5,9 +5,18 @@ body{
   
 }
 
+.main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    width: 300px;
+}
+
 .item{
-   display: flex;
-   flex-direction: column;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   width: 30rem;
 
@@ -38,6 +47,7 @@ body{
      cursor: pointer;
      box-shadow: 2px 3px 9.5px ;
      gap: 1em;
+     width: 200px;
 }
 
 .des{
