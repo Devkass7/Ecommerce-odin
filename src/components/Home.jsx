@@ -19,7 +19,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <div className="main">
       <Header />
       {storeData.length > 0 ? (
         <div className="item">
@@ -43,6 +43,6 @@ export default function Home() {
       ) : (
         <p>Loading ...</p>
       )}{" "}
-    </>
+    </div>
   );
 }
