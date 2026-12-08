@@ -48,6 +48,21 @@ body{
      box-shadow: 2px 3px 9.5px rgba(27, 58, 27, 0.353);
      gap: 1em;
      width: 200px;
+
+     button{
+        border-radius: 5px;
+        padding: 0.5rem;
+        background-color: #a3a52a;
+        width: 6rem;
+        outline: none;
+        cursor: pointer;
+
+        &:hover{
+            background-color: #05f474;
+          outline: none;
+            font-weight: bold;
+        }
+     }
 }
 
 .des{
