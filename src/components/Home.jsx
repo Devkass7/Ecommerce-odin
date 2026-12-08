@@ -1,6 +1,12 @@
 import { useState, useEffect } from "react";
 import Header from "./Header";
 
+
+
+function Loader(){
+  return <div className="loader"></div>
+}
+
 export default function Home() {
   const [storeData, setStoreData] = useState([]);
 
@@ -41,7 +47,7 @@ export default function Home() {
           })}
         </div>
       ) : (
-        <p>Loading ...</p>
+       <Loader />
       )}{" "}
     </div>
   );
