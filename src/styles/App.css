@@ -11,7 +11,7 @@ body{
     justify-content: center;
     align-items: center;
     margin-top: 2rem;
-    width: 300px;
+   
 }
 
 .item{
@@ -64,6 +64,7 @@ body{
     border-top-color: red;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+    margin-top: 15em;
 }
 
 @keyframes spin{
