@@ -45,7 +45,7 @@ body{
      border-radius: 5px;
      display: flex;
      cursor: pointer;
-     box-shadow: 2px 3px 9.5px ;
+     box-shadow: 2px 3px 9.5px rgba(27, 58, 27, 0.353);
      gap: 1em;
      width: 200px;
 }
