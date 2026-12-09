@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import Header from './Header'
 
 
 import "../styles/App.css";
@@ -61,6 +62,7 @@ export default function Home() {
 
   return (
     <>
+    <Header/>
     <div>
       <h1>Featured Products</h1>
     </div>
