@@ -121,6 +121,42 @@ body{
 
 .product-card img {
   width: 100%;
-  height: 200px;
+  height: 150px;
   object-fit: contain;
+}
+
+.featured{
+    display: flex;
+    justify-content: center;
+}
+
+.cto-btn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4rem;
+
+
+    button{
+        padding: 0.7em;
+        padding: 5px 10px;
+        border-radius: 5px;
+        outline: none;
+        font-weight: bold;
+        cursor: pointer;
+        background: #f19e04;
+        border: none;
+        font-size: large;
+
+        &:hover{
+       
+            background-color: #05f489;
+            border: none;
+        }
+    }
+
+
+
+
 }

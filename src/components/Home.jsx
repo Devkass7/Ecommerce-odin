@@ -26,18 +26,31 @@ export default function Home() {
     getData();
   }, []);
 
-  return (
+  return (  
+  <>
+   <Header/>
+   <div className="featured">
+    <h1>Featured Products</h1>
+   </div>
   <div className="embla" ref={emblaRef}>
-    <div className="embla__container">
+      <div className="embla__container">
       {storeData.map((product) => (
         <div key={product.id} className="product-card embla__slide">
           <img src={product.image} alt={product.title} />
           <h3>{product.title}</h3>
           <p>Price: GH₵ {product.price}</p>
+          <button>Add to Cart</button>
         </div>
       ))}
     </div>
   </div>
+  <div className="cto-btn">
+    <h2>Visit Our Product Page for exciting deals and offers</h2>
+
+    <button>Products Page</button>
+  </div>
+  </>
+ 
 );
 
 }
