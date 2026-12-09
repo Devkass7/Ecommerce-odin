@@ -1,7 +1,18 @@
 import Data from "./Data";
+import Header from "./Header";
 
 
 export default function Products(){
 
-    return <Data />
+    return(
+        <>
+        <Header />
+        <div className="main">
+
+            <Data /> 
+        </div>
+        
+        </>
+    )
+   
 }
