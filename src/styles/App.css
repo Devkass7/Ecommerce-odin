@@ -30,6 +30,7 @@ body{
 }
 
 
+
 .product-card {
   text-align: center;
   border: 1px solid #e8e8e8;
@@ -48,7 +49,7 @@ body{
 
 .product-card img {
   width: 100%;
-  height: 150px;
+  height: 200px;
   object-fit: contain;
   margin-bottom: 0.75rem;
   transition: transform 0.3s ease;
