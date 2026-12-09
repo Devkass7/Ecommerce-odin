@@ -12,10 +12,11 @@ nav{
    
 }
 
-.cart{
+.cart, .product{
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 0.3em;
 
     .link{
         text-decoration: none;
