@@ -63,7 +63,7 @@ export default function Home() {
   return (
     <>
     <Header/>
-    <div>
+    <div className="featured">
       <h1>Featured Products</h1>
     </div>
      <div className="carousel-wrapper">
@@ -111,8 +111,9 @@ export default function Home() {
     </div>
 
 
-    <div>
+    <div className="cta">
         <h2>Visit Our Products Page for Amazing deals and Offers</h2>
+        <button className="allproducts">ALL  STORE PRODUCTS</button>
     </div>
     </>
    

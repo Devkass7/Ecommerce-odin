@@ -75,7 +75,7 @@ body{
   margin: 0.5rem 0;
 }
 
-.add-to-cart {
+.add-to-cart, .allproducts{
   background: #3498db;
   color: #fff;
   border: none;
@@ -119,7 +119,7 @@ body{
   background: #aaa;
 }
 
-/* ── Arrows ── */
+
 .carousel-arrows {
   position: absolute;
   top: 50%;
@@ -155,4 +155,17 @@ body{
 
 .arrow:active {
   transform: scale(0.95);
+}
+
+.featured{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cta{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
