@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Home from "./Home";
-import Products form "./Products"
+import Products from "./Products"
 
 const routes = createBrowserRouter([
     {path:"/", element:<Home />},

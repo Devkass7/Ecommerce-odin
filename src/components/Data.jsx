@@ -28,10 +28,7 @@ async function getData() {
   return (
     <>
     
-    <div className="featured">
-      <h1>Featured Products</h1>
-    </div>
-        <div className="embla__container">
+   
           {storeData.length < 1? <Loader /> : storeData.map((product) => (
             <div key={product.id} className="embla__slide">
               <div className="product-card">
@@ -42,7 +39,7 @@ async function getData() {
               </div>
             </div>
           ))}
-        </div>
+        
     </>
   )
      
