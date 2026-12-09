@@ -29,7 +29,13 @@ body{
   padding: 0 0.75rem;
 }
 
-
+.main{
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    align-items: center;
+}
 
 .product-card {
   text-align: center;
