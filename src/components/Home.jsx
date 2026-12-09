@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Header from "./Header";
-import Carousel from 'react-multi-carousel';
-import 'react-multi-carousel/lib/styles.css';
+import useEmblaCarousel from 'embla-carousel-react';
 
 
 
@@ -11,6 +10,7 @@ function Loader(){
 
 export default function Home() {
   const [storeData, setStoreData] = useState([]);
+  const [emblaRef] = useEmblaCarousel({ loop: true });
 
   async function getData() {
     try {
@@ -27,33 +27,17 @@ export default function Home() {
   }, []);
 
   return (
-    <>
-  <Header />
-      <div className="main">
-      {storeData.length > 0 ? (
-        <div className="item">
-          {storeData.map((item) => {
-            return (
-              <div className="items" key={item.image}>
-                <div className="img-container">
-                  <img src={item.image} alt={item.title} />
-                </div>
-                <div className="des">
-                  <p>{item.title}</p>
-                  <p>
-                    <span>Price: GH₵{item.price}</span>
-                  </p>
-                  <button>Add to Cart</button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-       <Loader />
-      )}
+    <div className="embla">
+      <div className="embla__container" ref={emblaRef}>
+        {storeData.map((product) => (
+          <div key={product.id} className="product-card">
+            <img src={product.image} alt={product.title} />
+            <h3>{product.title}</h3>
+            <p>${product.price}</p>
+          </div>
+        ))}
+      </div>
     </div>
-    </>
     
   );
 }
