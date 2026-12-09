@@ -1,17 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Header from './Header'
+import Data from "./Data";
 
 
 import "../styles/App.css";
 
-function Loader() {
-  return <div className="loader"></div>;
-}
+
 
 export default function Home() {
-  const [storeData, setStoreData] = useState([]);
-  const [loading, setLoading] = useState(true);
+
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
@@ -42,23 +40,7 @@ export default function Home() {
     return () => emblaApi.off("select", onSelect);
   }, [emblaApi, onSelect]);
 
-  async function getData() {
-    try {
-      const req = await fetch("https://fakestoreapi.com/products");
-      const res = await req.json();
-      setStoreData(res);
-    } catch (error) {
-      console.error("Error Fetching Store data.", error);
-    } finally {
-      setLoading(false);
-    }
-  }
 
-  useEffect(() => {
-    getData();
-  }, []);
-
-  if (loading) return <Loader />;
 
   return (
     <>
@@ -69,16 +51,7 @@ export default function Home() {
      <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
         <div className="embla__container">
-          {storeData.map((product) => (
-            <div key={product.id} className="embla__slide">
-              <div className="product-card">
-                <img src={product.image} alt={product.title} />
-                <h3>{product.title}</h3>
-                <p className="price">GH₵ {product.price}</p>
-                <button className="add-to-cart">Add to Cart</button>
-              </div>
-            </div>
-          ))}
+          {<Data />}
         </div>
       </div>
 
