@@ -27,17 +27,17 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="embla">
-      <div className="embla__container" ref={emblaRef}>
-        {storeData.map((product) => (
-          <div key={product.id} className="product-card">
-            <img src={product.image} alt={product.title} />
-            <h3>{product.title}</h3>
-            <p>${product.price}</p>
-          </div>
-        ))}
-      </div>
+  <div className="embla" ref={emblaRef}>
+    <div className="embla__container">
+      {storeData.map((product) => (
+        <div key={product.id} className="product-card embla__slide">
+          <img src={product.image} alt={product.title} />
+          <h3>{product.title}</h3>
+          <p>${product.price}</p>
+        </div>
+      ))}
     </div>
-    
-  );
+  </div>
+);
+
 }
