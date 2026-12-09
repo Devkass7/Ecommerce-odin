@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import "embla-carousel/css";
-import "embla-carousel/css/fallback-viewport.css";
-import "./Home.css";
+
+
+import "../styles/App.css";
 
 function Loader() {
   return <div className="loader"></div>;
@@ -24,7 +24,7 @@ export default function Home() {
       duration: 30,
     },
     [
-      // autoplay plugin
+     
     ]
   );
 
@@ -60,7 +60,11 @@ export default function Home() {
   if (loading) return <Loader />;
 
   return (
-    <div className="carousel-wrapper">
+    <>
+    <div>
+      <h1>Featured Products</h1>
+    </div>
+     <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
         <div className="embla__container">
           {storeData.map((product) => (
@@ -76,7 +80,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Pagination Dots */}
+      
       <div className="carousel-dots">
         {scrollSnaps.map((_, index) => (
           <button
@@ -87,7 +91,7 @@ export default function Home() {
         ))}
       </div>
 
-      {/* Navigation Arrows */}
+
       <div className="carousel-arrows">
         <button
           className="arrow arrow-prev"
@@ -103,5 +107,12 @@ export default function Home() {
         </button>
       </div>
     </div>
+
+
+    <div>
+        <h2>Visit Our Products Page for Amazing deals and Offers</h2>
+    </div>
+    </>
+   
   );
 }
