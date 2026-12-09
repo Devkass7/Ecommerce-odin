@@ -33,7 +33,7 @@ export default function Home() {
         <div key={product.id} className="product-card embla__slide">
           <img src={product.image} alt={product.title} />
           <h3>{product.title}</h3>
-          <p>${product.price}</p>
+          <p>Price: GH₵ {product.price}</p>
         </div>
       ))}
     </div>
