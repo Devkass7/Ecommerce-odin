@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import { Link } from "react-router-dom";
 import Header from './Header'
 
 
@@ -111,9 +112,9 @@ export default function Home() {
     </div>
 
 
-    <div cla>
+    <div className="cta">
         <h2>Visit Our Products Page for Amazing deals and Offers</h2>
-        <button className="allproducts">ALL  STORE PRODUCTS</button>
+        <Link to="/products" className="allproducts">ALL  STORE PRODUCTS</Link>
     </div>
     </>
    

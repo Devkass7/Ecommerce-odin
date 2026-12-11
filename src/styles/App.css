@@ -119,7 +119,7 @@ body{
 
 .dot.active {
   background: #3498db;
-  transform: scale(1.3);
+  transform: scale(1);
 }
 
 .dot:hover:not(.active) {
@@ -175,4 +175,9 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+   
+
+    .allproducts{
+      text-decoration: none;
+    }
 }
