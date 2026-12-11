@@ -1,19 +1,17 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Header from './Header'
-import storeData from "./Data";
-
 
 
 import "../styles/App.css";
 
-
+function Loader() {
+  return <div className="loader"></div>;
+}
 
 export default function Home() {
-  
-      function Loader(){
-        return <div className="loader"></div>
-    }
+  const [storeData, setStoreData] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
@@ -44,7 +42,23 @@ export default function Home() {
     return () => emblaApi.off("select", onSelect);
   }, [emblaApi, onSelect]);
 
+  async function getData() {
+    try {
+      const req = await fetch("https://fakestoreapi.com/products");
+      const res = await req.json();
+      setStoreData(res);
+    } catch (error) {
+      console.error("Error Fetching Store data.", error);
+    } finally {
+      setLoading(false);
+    }
+  }
 
+  useEffect(() => {
+    getData();
+  }, []);
+
+  if (loading) return <Loader />;
 
   return (
     <>
@@ -55,10 +69,7 @@ export default function Home() {
      <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
         <div className="embla__container">
-          {  <>
-    
-   
-          {storeData.length < 1? <Loader /> : storeData.map((product) => (
+          {storeData.map((product) => (
             <div key={product.id} className="embla__slide">
               <div className="product-card">
                 <img src={product.image} alt={product.title} />
@@ -68,8 +79,6 @@ export default function Home() {
               </div>
             </div>
           ))}
-        
-    </>}
         </div>
       </div>
 
@@ -102,7 +111,7 @@ export default function Home() {
     </div>
 
 
-    <div className="cta">
+    <div cla>
         <h2>Visit Our Products Page for Amazing deals and Offers</h2>
         <button className="allproducts">ALL  STORE PRODUCTS</button>
     </div>
