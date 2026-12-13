@@ -5,9 +5,7 @@ import { useEffect,useState } from "react";
 export default function Data(){
      const [storeData, setStoreData] = useState([]);
 
-    function Loader(){
-        return <div className="loader"></div>
-    }
+   
 
 async function getData() {
     try {
