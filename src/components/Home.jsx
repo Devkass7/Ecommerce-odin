@@ -16,7 +16,7 @@ function Loader() {
 export default function Home() {
   const storeItem = Data()
   const [storeData, setStoreData] = useState([]);
-  const [loading, setLoading] = useState(true);
+
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
@@ -39,35 +39,7 @@ export default function Home() {
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    setScrollSnaps(emblaApi.scrollSnapList());
-    emblaApi.on("select", onSelect);
-    return () => emblaApi.off("select", onSelect);
-  }, [emblaApi, onSelect]);
-
-  async function getData() {
-    try {
-      const req = await fetch("https://fakestoreapi.com/products");
-      const res = await req.json();
-      setStoreData(res);
-    } catch (error) {
-      console.error("Error Fetching Store data.", error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    getData();
-  }, []);
-
-  if (loading) return <Loader />;
-  
-  console.log(storeItem);
-  
-
+ 
   return (
     <>
     <Header/>
