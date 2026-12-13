@@ -10,9 +10,9 @@ import "../styles/App.css";
 
 
 
-export default function Home() {
+export default function Home(props) {
   const storeItem = Data()
-  const [cartNumber, setCartNumber] = useState(0);
+  // const [cartNumber, setCartNumber] = useState(0);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -37,16 +37,16 @@ export default function Home() {
   }, [emblaApi]);
 
 
-  function clickHandler(){
-    setCartNumber(prev =>
-      prev + 1 
-    )
-  }
+  // function clickHandler(){
+  //   setCartNumber(prev =>
+  //     prev + 1 
+  //   )
+  // }
 
  
   return (
     <>
-    <Header cart = {cartNumber}/>
+    <Header cart = {props.cart} clickHandler={props.click}/>
     <div className="featured">
       <h1>Featured Products</h1>
     </div>
