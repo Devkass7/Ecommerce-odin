@@ -46,7 +46,7 @@ export default function Home(props) {
  
   return (
     <>
-    <Header cart = {props.cart} clickHandler={props.click}/>
+    <Header cart = {props.cart} />
     <div className="featured">
       <h1>Featured Products</h1>
     </div>
@@ -59,7 +59,7 @@ export default function Home(props) {
                 <img src={product.image} alt={product.title} />
                 <h3>{product.title}</h3>
                 <p className="price">GH₵ {product.price}</p>
-                <button className="add-to-cart" onClick={clickHandler}>Add to Cart</button>
+                <button className="add-to-cart" onClick={props.click}>Add to Cart</button>
               </div>
             </div>
           ))}
