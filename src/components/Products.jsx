@@ -1,5 +1,6 @@
 import Data from "./Data";
 import Header from "./Header";
+import Loader from "./Loader";
 
 
 export default function Products(){
@@ -7,7 +8,7 @@ export default function Products(){
     return(
         <>
         <Header />
-        <div className="main">
+       {storeItem.length < 1 ? <Loader /> : <div className="main">
 
            {storeItem.map((product) => (
             <div key={product.id} className="embla__slide">
@@ -19,7 +20,7 @@ export default function Products(){
               </div>
             </div>
           ))}
-        </div>
+        </div>}
         
         </>
     )

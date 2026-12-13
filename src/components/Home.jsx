@@ -3,19 +3,16 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "react-router-dom";
 import Header from './Header'
 import Data from "./Data";
+import Loader from "./Loader";
 
 
 import "../styles/App.css";
 
 
 
-function Loader() {
-  return <div className="loader"></div>;
-}
-
 export default function Home() {
   const storeItem = Data()
-  const [storeData, setStoreData] = useState([]);
+  const [cartNumber, setCartNumber] = useState(0);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -39,27 +36,34 @@ export default function Home() {
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
+
+  function clickHandler(){
+    setCartNumber(prev =>
+      prev + 1 
+    )
+  }
+
  
   return (
     <>
-    <Header/>
+    <Header cart = {cartNumber}/>
     <div className="featured">
       <h1>Featured Products</h1>
     </div>
      <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
-        <div className="embla__container">
+      { storeItem < 1 ? <Loader/> : <div className="embla__container">
           {storeItem.map((product) => (
             <div key={product.id} className="embla__slide">
               <div className="product-card">
                 <img src={product.image} alt={product.title} />
                 <h3>{product.title}</h3>
                 <p className="price">GH₵ {product.price}</p>
-                <button className="add-to-cart">Add to Cart</button>
+                <button className="add-to-cart" onClick={clickHandler}>Add to Cart</button>
               </div>
             </div>
           ))}
-        </div>
+        </div>}
       </div>
 
       
