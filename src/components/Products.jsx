@@ -5,6 +5,8 @@ import Loader from "./Loader";
 
 export default function Products(){
   const storeItem = Data()
+  console.log(storeItem);
+  
     return(
         <>
         <Header />

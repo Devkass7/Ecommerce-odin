@@ -50,9 +50,9 @@ export default function Home(props) {
     <div className="featured">
       <h1>Featured Products</h1>
     </div>
-     <div className="carousel-wrapper">
+      { storeItem < 1 ? <Loader/> :  <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
-      { storeItem < 1 ? <Loader/> : <div className="embla__container">
+    <div className="embla__container">
           {storeItem.map((product) => (
             <div key={product.id} className="embla__slide">
               <div className="product-card">
@@ -63,7 +63,7 @@ export default function Home(props) {
               </div>
             </div>
           ))}
-        </div>}
+        </div>
       </div>
 
       
@@ -92,7 +92,7 @@ export default function Home(props) {
           ›
         </button>
       </div>
-    </div>
+    </div>}
 
 
     <div className="cta">
