@@ -2,7 +2,7 @@ import { useEffect,useState } from "react";
 
 
 
-export default function useData(){
+export default function Data(){
      const [storeData, setStoreData] = useState([]);
 
     function Loader(){

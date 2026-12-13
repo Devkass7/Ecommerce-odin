@@ -2,15 +2,19 @@ import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "react-router-dom";
 import Header from './Header'
+import Data from "./Data";
 
 
 import "../styles/App.css";
+
+
 
 function Loader() {
   return <div className="loader"></div>;
 }
 
 export default function Home() {
+  const storeItem = Data()
   const [storeData, setStoreData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -60,6 +64,9 @@ export default function Home() {
   }, []);
 
   if (loading) return <Loader />;
+  
+  console.log(storeItem);
+  
 
   return (
     <>
@@ -70,7 +77,7 @@ export default function Home() {
      <div className="carousel-wrapper">
       <div className="embla" ref={emblaRef}>
         <div className="embla__container">
-          {storeData.map((product) => (
+          {storeItem.map((product) => (
             <div key={product.id} className="embla__slide">
               <div className="product-card">
                 <img src={product.image} alt={product.title} />

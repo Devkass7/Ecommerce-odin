@@ -4,7 +4,7 @@ import Products from "./Products"
 
 const routes = createBrowserRouter([
     {path:"/", element:<Home />},
-    {path:"/products",element:<Products />}
+    {path:"/products", element:<Products />}
 ])
 
 
