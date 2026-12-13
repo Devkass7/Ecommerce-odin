@@ -1,10 +1,10 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useState } from "react";
 import Home from "./Home";
 import Products from "./Products";
 
 
-function Cart() {
+function useCart() {
   const [cartNumber, setCartNumber] = useState(0);
 
   function clickHandler() {
@@ -14,11 +14,15 @@ function Cart() {
   return {cartNumber, clickHandler}
 }
 
-const {cartNumber, clickHandler} = Cart()
+function AppRouter(){
+  const {cartNumber, clickHandler} = useCart()
 
 const routes = createBrowserRouter([
   { path: "/", element: <Home cart = {cartNumber} click ={clickHandler}/> },
   { path: "/products", element: <Products /> },
 ]);
 
-export default routes;
+return <RouterProvider router={routes}/>
+}
+
+export default AppRouter;
