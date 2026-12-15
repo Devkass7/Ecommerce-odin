@@ -46,13 +46,15 @@ body{
 
 .main{
     margin-top: 4rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* display: grid;
+    grid-template-columns: repeat(3, 1fr); */
     justify-content: center;
     align-items: center;
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   border: 1px solid #e8e8e8;
   border-radius: 12px;
@@ -61,6 +63,10 @@ body{
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: default;
   max-width: 100%;
+}
+
+.product{
+ 
 }
 
 .product-card:hover {

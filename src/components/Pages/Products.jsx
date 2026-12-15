@@ -25,12 +25,12 @@ export default function Home() {
                 <div className="product">
  <img src={product.image} alt={product.title} />
                 <h3>{product.title}</h3>
-                <p className="price">GH₵ {product.price}</p>
+                <p className="price">GH₵ {product.price}</p></div>
 
                   <div className="details">
                     <p>{product.description}</p>
                   </div>
-                </div>
+                
                
                 <button className="add-to-cart" onClick={clickHandler}>
                   Add to Cart
