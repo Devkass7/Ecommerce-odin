@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import Header from './Header'
 import Data from "./Data";
 import Loader from "./Loader";
-import { CartContext } from "./Routes";
-
+import { CartContext } from "./CartContext";
 
 import "../styles/App.css";
 
@@ -13,9 +12,8 @@ import "../styles/App.css";
 
 export default function Home(props) {
   const storeItem = Data()
-  const {cartNumber, clickHandler} = useContext(CartContext)
-  // const [cartNumber, setCartNumber] = useState(0);
 
+const {cartNumber, clickHandler} = useContext(CartContext)
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
@@ -39,11 +37,6 @@ export default function Home(props) {
   }, [emblaApi]);
 
 
-  // function clickHandler(){
-  //   setCartNumber(prev =>
-  //     prev + 1 
-  //   )
-  // }
 
 
  
@@ -62,7 +55,7 @@ export default function Home(props) {
                 <img src={product.image} alt={product.title} />
                 <h3>{product.title}</h3>
                 <p className="price">GH₵ {product.price}</p>
-                <button className="add-to-cart" onClick={props.click}>Add to Cart</button>
+                <button className="add-to-cart" onClick={clickHandler}>Add to Cart</button>
               </div>
             </div>
           ))}
