@@ -1,7 +1,5 @@
 import { useEffect,useState } from "react";
 
-
-
 export default function Data(){
      const [storeData, setStoreData] = useState([]);
 
@@ -24,4 +22,5 @@ async function getData() {
   return storeData
      
 }
+
 

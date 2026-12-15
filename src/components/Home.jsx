@@ -9,11 +9,10 @@ import { CartContext } from "./CartContext";
 import "../styles/App.css";
 
 
-
-export default function Home(props) {
-  const storeItem = Data()
-
-const {cartNumber, clickHandler} = useContext(CartContext)
+export default function Home() {
+ 
+const storeItem = Data()
+const {clickHandler} = useContext(CartContext)
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 

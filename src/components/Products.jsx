@@ -2,18 +2,20 @@ import Data from "./Data";
 import Header from "./Header";
 import Loader from "./Loader";
 
-
-export default function Products(){
-  const storeItem = Data()
+export default function Products() {
+  const storeItem = Data();
   console.log(storeItem);
-  
-    return(
-        <>
-        <Header />
-       {storeItem.length < 1 ? <Loader /> : <div className="main">
 
-           {storeItem.map((product) => (
-            <div key={product.id} className="embla__slide">
+  return (
+    <>
+      <Header />
+
+      {storeItem.length < 1 ? (
+        <Loader />
+      ) : (
+        <div className="main">
+          {storeItem.map((product) => (
+            <div key={product.id}>
               <div className="product-card">
                 <img src={product.image} alt={product.title} />
                 <h3>{product.title}</h3>
@@ -22,9 +24,8 @@ export default function Products(){
               </div>
             </div>
           ))}
-        </div>}
-        
-        </>
-    )
-   
+        </div>
+      )}
+    </>
+  );
 }
