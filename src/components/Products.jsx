@@ -28,7 +28,7 @@ const {clickHandler} = useContext(CartContext)
     
     </div>
       { storeItem < 1 ? <Loader/> :  <div >
-    <div className="embla__container">
+  
           {storeItem.map((product) => (
             <div key={product.id} >
               <div className="product-card">
@@ -40,7 +40,7 @@ const {clickHandler} = useContext(CartContext)
             </div>
           ))}
         </div>
-      </div>
+    
 
 }
 
