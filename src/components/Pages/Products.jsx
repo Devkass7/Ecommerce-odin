@@ -14,11 +14,11 @@ export default function Home() {
   return (
     <>
       <Header />
-      <div className="main"></div>
+      
       {storeItem < 1 ? (
         <Loader />
       ) : (
-        <div>
+        <div className="main">
           {storeItem.map((product) => (
             <div key={product.id}>
               <div className="product-card">
