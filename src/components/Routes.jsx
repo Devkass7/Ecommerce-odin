@@ -1,22 +1,23 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { useState, useContext, createContext } from "react";
+import { useState, useContext} from "react";
 import Home from "./Home";
 import Products from "./Products";
 
-export const CartContext = createContext();
 
-function useCart() {
-  const [cartNumber, setCartNumber] = useState(0);
+import {clickHandler, CartContext, CartREcord} from "./CartContext"
 
-  function clickHandler() {
-    setCartNumber((prev) => prev + 1);
-  }
+// function useCart() {
+//   const [cartNumber, setCartNumber] = useState(0);
 
-  return {cartNumber, clickHandler}
-}
+//   function clickHandler() {
+//     setCartNumber((prev) => prev + 1);
+//   }
+
+//   return {cartNumber, clickHandler}
+// }
 
 function AppRouter(){
-  const {cartNumber, clickHandler} = useCart()
+  const {cartNumber, clickHandler} = useContext(CartContext)
 
 const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -24,7 +25,7 @@ const routes = createBrowserRouter([
 ]);
 
 return(
-  <CartContext.Provider value={cartNumber}>
+  <CartContext.Provider value={{CartREcord, clickHandler}}>
      <RouterProvider router={routes}/>
   </CartContext.Provider>
 )
