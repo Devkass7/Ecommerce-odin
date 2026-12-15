@@ -3,7 +3,7 @@ import { useState, useContext} from "react";
 import Home from "./Home";
 import Products from "./Products";
 
-import { CartProvider } from "./CartContext";
+import {CartProvider} from "./CartContext"
 
 // function useCart() {
 //   const [cartNumber, setCartNumber] = useState(0);
@@ -16,7 +16,7 @@ import { CartProvider } from "./CartContext";
 // }
 
 function AppRouter(){
-  const {cartNumber, clickHandler} = useContext(CartContext)
+ 
 
 const routes = createBrowserRouter([
   { path: "/", element: <Home /> },

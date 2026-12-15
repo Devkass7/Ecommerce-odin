@@ -1,7 +1,7 @@
 import "../styles/Header.css";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
-import { CartContext } from "./Routes";
+import { CartContext } from "./CartContext";
 
 export default function Header(props) {
     const {cartNumber} = useContext(CartContext)
