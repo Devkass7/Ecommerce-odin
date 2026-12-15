@@ -1,4 +1,4 @@
-import "../styles/Header.css";
+import "./styles/Header.css";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "./CartContext";
