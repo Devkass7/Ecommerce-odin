@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useContext } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "react-router-dom";
 import Header from './Header'
 import Data from "./Data";
 import Loader from "./Loader";
+import { CartContext } from "./Routes";
 
 
 import "../styles/App.css";
@@ -12,6 +13,7 @@ import "../styles/App.css";
 
 export default function Home(props) {
   const storeItem = Data()
+  const {cartNumber, clickHandler} = useContext(CartContext)
   // const [cartNumber, setCartNumber] = useState(0);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -43,10 +45,11 @@ export default function Home(props) {
   //   )
   // }
 
+
  
   return (
     <>
-    <Header cart = {props.cart} />
+    <Header  />
     <div className="featured">
       <h1>Featured Products</h1>
     </div>
