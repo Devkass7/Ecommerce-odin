@@ -11,3 +11,5 @@ function CartREcord(){
 function clickHandler(){
     setCartNumber(prev => prev + 1)
 }
+
+export {CartContext, CartREcord,clickHandler};
