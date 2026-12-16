@@ -48,8 +48,10 @@ body{
     margin-top: 4rem;
     /* display: grid;
     grid-template-columns: repeat(3, 1fr); */
-    justify-content: center;
-    align-items: center;
+   display: flex;
+   flex-direction: column;
+    width: 80%;
+    margin: 0 auto;
 }
 
 .product-card {
@@ -63,7 +65,8 @@ body{
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: default;
   max-width: 100%;
-  gap: 2rem;
+  margin-top: 5rem;
+ 
  
 }
 
@@ -201,4 +204,15 @@ body{
     .allproducts{
       text-decoration: none;
     }
+}
+
+.productInfo{
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  gap: 2rem;
+}
+
+.productImg{
+  width: 30rem;
 }

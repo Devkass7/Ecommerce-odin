@@ -20,13 +20,13 @@ export default function Home() {
         <div className="main">
           {storeItem.map((product) => (
             <div key={product.id} className="product-card">
-              <div className="product-card">
-                <div className="productName">
+              <div className="productInfo">
+                <div className="productImg">
                   <img src={product.image} alt={product.title} />
                 </div>
 
                 <div className="details">
-                  <h3>{product.title}</h3>
+                  <h3><b>{product.title}</b></h3>
                   <p className="price">GH₵ {product.price}</p>
                   <p>{product.description}</p>
                   <button className="add-to-cart" onClick={clickHandler}>
